@@ -21,12 +21,19 @@ canvas { max-width: 100%; max-height: 100%; touch-action: none; }
 #barra input { position: absolute; inset: 0; width: 100%; }
 #tramo { position: absolute; bottom: 0; height: 6px; background: #19a35b; border-radius: 3px; }
 #largo { font-size: 14px; color: #c3c6ee; }
-#seleccion { display: flex; gap: 8px; justify-content: center; background: #44305e; padding: 8px; border-radius: 14px; }
-#pestanas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-#pestanas button { padding: 8px 4px; }
+#seleccion { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; background: #44305e; padding: 8px; border-radius: 14px; }
+#pestanas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+#pestanas button { padding: 8px 2px; font-size: clamp(13px, 3.6vw, 17px); }
 #pestanas .activa { background: #6c5ce7; }
 .panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
 #stickers button { font-size: 34px; }
+#voces { flex-wrap: wrap; }
+#voces .activa { background: #6c5ce7; }
+#voz { grid-template-columns: 1fr; }
+#grabarVoz { background: #c0392b; font-size: 20px; }
+#grabandoVoz { position: fixed; inset: auto 0 0; background: #c0392b; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 20px; font: 700 24px system-ui, sans-serif; }
+#grabandoVoz button { font-size: 22px; padding: 16px 28px; }
+#editor[inert] #controles { opacity: .3; }
 #lista { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 #lista button { font-size: 14px; min-height: 40px; padding: 6px 10px; }
 #lista .elegido { background: #6c5ce7; }
