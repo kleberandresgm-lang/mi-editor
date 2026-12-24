@@ -36,6 +36,7 @@
     <div id="seleccion" hidden>
       <button data-tam="-1">➖ Más chico</button>
       <button data-tam="1">➕ Más grande</button>
+      <span id="voces" class="fila"></span>
       <button id="quitar">🗑 Quitar</button>
     </div>
 
@@ -44,11 +45,16 @@
       <button data-panel="textos">Memes</button>
       <button data-panel="sonidos">Sonidos</button>
       <button data-panel="efectos">Efectos</button>
+      <button data-panel="voz">Voz</button>
     </nav>
     <div class="panel" id="stickers"></div>
     <div class="panel" id="textos" hidden></div>
     <div class="panel" id="sonidos" hidden></div>
     <div class="panel" id="efectos" hidden></div>
+    <div class="panel" id="voz" hidden>
+      <button id="grabarVoz">🎤 Grabar mi voz</button>
+      <p id="avisoVoz" class="aviso"></p>
+    </div>
 
     <ul id="lista"></ul>
 
@@ -59,6 +65,11 @@
   </div>
 </main>
 
+<div id="grabandoVoz" hidden>
+  <span>🔴 ¡Habla!</span>
+  <button id="pararVoz">⏹ Parar</button>
+</div>
+
 <div id="guardando" hidden>
   <h2 id="estado">Guardando…</h2>
   <progress id="avance" max="1" value="0"></progress>
@@ -68,6 +79,7 @@
 </div>
 
 <video id="video" playsinline preload="auto" hidden></video>
+<script src="voz.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
