@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Mi Editor</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<meta name="theme-color" content="#14162b">
+</head>
+<body>
+
+<section id="inicio">
+  <h1>Mi Editor</h1>
+  <p>Elige el video de tu partida</p>
+  <label class="grande">🎮 Elegir video<input type="file" id="archivo" accept="video/*" hidden></label>
+  <p id="error" class="aviso"></p>
+</section>
+
+<main id="editor" hidden>
+  <div id="pantalla"><canvas id="lienzo"></canvas></div>
+
+  <div id="controles">
+    <div class="fila">
+      <button id="play" aria-label="Reproducir o pausar">▶</button>
+      <div id="barra"><div id="tramo"></div><input type="range" id="tiempo" min="0" step="0.05" value="0" aria-label="Momento del video"></div>
+      <span id="reloj">0:00</span>
+    </div>
+    <div class="fila">
+      <button id="desde">✂ Empieza aquí</button>
+      <button id="hasta">✂ Termina aquí</button>
+    </div>
+    <p id="largo"></p>
+
+    <div id="seleccion" hidden>
+      <button data-tam="-1">➖ Más chico</button>
+      <button data-tam="1">➕ Más grande</button>
+      <button id="quitar">🗑 Quitar</button>
+    </div>
+
+    <nav id="pestanas">
+      <button data-panel="stickers" class="activa">Stickers</button>
+      <button data-panel="textos">Memes</button>
+      <button data-panel="sonidos">Sonidos</button>
+      <button data-panel="efectos">Efectos</button>
+    </nav>
+    <div class="panel" id="stickers"></div>
+    <div class="panel" id="textos" hidden></div>
+    <div class="panel" id="sonidos" hidden></div>
+    <div class="panel" id="efectos" hidden></div>
+
+    <ul id="lista"></ul>
+
+    <div class="fila">
+      <button id="guardar" class="grande">💾 Guardar mi video</button>
+    </div>
+    <button id="otro">Elegir otro video</button>
+  </div>
+</main>
+
+<div id="guardando" hidden>
+  <h2 id="estado">Guardando…</h2>
+  <progress id="avance" max="1" value="0"></progress>
+  <p id="nota">No salgas de la app ni apagues la pantalla.</p>
+  <a id="descargar" class="grande" hidden>⬇ Guardar en la tablet</a>
+  <button id="cerrar">Cancelar</button>
+</div>
+
+<video id="video" playsinline preload="auto" hidden></video>
+<script src="app.js"></script>
+</body>
+</html>
